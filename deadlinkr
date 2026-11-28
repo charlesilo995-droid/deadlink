@@ -1,0 +1,18 @@
+mkdir deadlinkr
+cd deadlinkr
+npx create-next-app@latest . --typescript --tailwind --eslint --app --src-dir
+npm install @supabase/supabase-js @supabase/ssr cheerio lucide-react
+npm install @opennextjs/cloudflare@latest
+npm install --save-dev wrangler@latest
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "deadlinkr",
+  "main": ".open-next/worker.js",
+  "upload_source_maps": true,
+  "compatibility_date": "2026-11-28",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  }
+}
